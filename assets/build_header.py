@@ -29,6 +29,17 @@ THEMES = {
     "light": {"steady": "#17405C", "drift": "#B0246B", "text": "#4A5560"},
     "dark": {"steady": "#A9CDE6", "drift": "#FF7DB4", "text": "#A3AEB9"},
 }
+# File suffix: the three captions, then the description for screen readers.
+LANGUAGES = {
+    "": (
+        "stable", "drift, and no labels yet", "recovery",
+        "The letters swell when a concept drift hits, stay wide while labels are missing, and settle as the model recovers. An error curve below follows the same shape.",
+    ),
+    ".es": (
+        "estable", "drift, y aún sin etiquetas", "recuperación",
+        "Las letras se ensanchan cuando llega un concept drift, siguen anchas mientras faltan etiquetas y vuelven a su forma cuando el modelo se recupera. Debajo, una curva de error sigue la misma forma.",
+    ),
+}  # fmt: skip
 WIDTH, HEIGHT, MARGIN = 1000, 300, 4
 BASELINE, FLOOR, PEAK, CAPTION = 128, 232, 172, 280
 
@@ -72,7 +83,8 @@ class Type:
         return "".join(out)
 
 
-def build(face, theme):
+def build(face, theme, language):
+    stable, drift, recovery, description = LANGUAGES[language]
     c = THEMES[theme]
     axes = [(75 + 75 * e, 330 + 570 * e) for _, e in NAME]
     advances = [face.glyph(ch, *a)[2] for (ch, _), a in zip(NAME, axes)]
@@ -94,13 +106,13 @@ def build(face, theme):
     )
     s = 27 / 1000 * (1000 / TTFont(face.path)["head"].unitsPerEm)
     captions = "".join([
-        face.line("stable", MARGIN, CAPTION, s),
-        face.line("drift, and no labels yet", t0, CAPTION, s),
-        face.line("recovery", end, CAPTION, s, anchor="end"),
+        face.line(stable, MARGIN, CAPTION, s),
+        face.line(drift, t0, CAPTION, s),
+        face.line(recovery, end, CAPTION, s, anchor="end"),
     ])
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {HEIGHT}" role="img" aria-labelledby="t d">
 <title id="t">Fran Mercader</title>
-<desc id="d">The letters swell when a concept drift hits, stay wide while labels are missing, and settle as the model recovers. An error curve below follows the same shape.</desc>
+<desc id="d">{description}</desc>
 {chr(10).join(letters)}
 <path fill="none" stroke="{c["text"]}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" d="{curve}"/>
 <path fill="{c["text"]}" d="{captions}"/>
@@ -111,6 +123,7 @@ def build(face, theme):
 if __name__ == "__main__":
     face = Type(sys.argv[1])
     for theme in THEMES:
-        out = Path(__file__).parent / f"header-{theme}.svg"
-        out.write_text(build(face, theme), encoding="utf-8")
-        print(out, f"{out.stat().st_size / 1024:.0f} KB")
+        for language in LANGUAGES:
+            out = Path(__file__).parent / f"header-{theme}{language}.svg"
+            out.write_text(build(face, theme, language), encoding="utf-8")
+            print(out, f"{out.stat().st_size / 1024:.0f} KB")

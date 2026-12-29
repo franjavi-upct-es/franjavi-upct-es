@@ -5,7 +5,11 @@
   </picture>
 </h1>
 
-I'm a Data Science student at the Universidad Politécnica de Cartagena (UPCT), specializing in machine learning. I like taking models past the notebook: tested code, reproducible experiments, and an API or app around them.
+[Leer en español](README.es.md)
+
+**Based in Murcia, Spain, and open to work.**
+
+I'm finishing my Data Science studies at the Universidad Politécnica de Cartagena (UPCT), specializing in machine learning. I like taking models past the notebook: tested code, reproducible experiments, and an API or app around them.
 
 My name above is drawn as an error curve. When the data changes, a model's error jumps, and it stays high until new labels arrive. That wait is what I'm studying in [DriftStream-IDS](https://github.com/franjavi-upct-es/DriftStream-IDS).
 
