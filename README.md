@@ -39,6 +39,37 @@ Glioma grading from MRI, with patient-level data splits to avoid inflated accura
 Airbnb price prediction across cities, from data cleaning to a web dashboard and a mobile app.<br>
 *Polars, XGBoost, FastAPI, React, Flutter*
 
+## Tools I use
+
+**Languages**
+
+![Python](assets/tools/python.svg)
+![TypeScript](assets/tools/typescript.svg)
+![Dart](assets/tools/dart.svg)
+![LaTeX](assets/tools/latex.svg)
+
+**Machine learning**
+
+![PyTorch](assets/tools/pytorch.svg)
+![MONAI](assets/tools/monai.svg)
+![XGBoost](assets/tools/xgboost.svg)
+![SHAP](assets/tools/shap.svg)
+![MLflow](assets/tools/mlflow.svg)
+
+**Data and backend**
+
+![Kafka](assets/tools/kafka.svg)
+![Spark](assets/tools/spark.svg)
+![FastAPI](assets/tools/fastapi.svg)
+![PostgreSQL](assets/tools/postgresql.svg)
+![Docker](assets/tools/docker.svg)
+![AWS](assets/tools/aws.svg)
+
+**Apps**
+
+![React](assets/tools/react.svg)
+![Flutter](assets/tools/flutter.svg)
+
 ## More work
 
 - **Medical imaging and biology:** [lung tumor segmentation with MONAI](https://github.com/franjavi-upct-es/Proyecto_MONAI) and [protein localization with ESM-2](https://github.com/franjavi-upct-es/Protein-Location-Predictor)

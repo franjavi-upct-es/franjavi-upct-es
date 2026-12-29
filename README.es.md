@@ -39,6 +39,37 @@ Clasificación del grado de gliomas en resonancias magnéticas, con particiones 
 Predicción de precios de Airbnb en varias ciudades, desde la limpieza de datos hasta un panel web y una app móvil.<br>
 *Polars, XGBoost, FastAPI, React, Flutter*
 
+## Herramientas que uso
+
+**Lenguajes**
+
+![Python](assets/tools/python.svg)
+![TypeScript](assets/tools/typescript.svg)
+![Dart](assets/tools/dart.svg)
+![LaTeX](assets/tools/latex.svg)
+
+**Machine learning**
+
+![PyTorch](assets/tools/pytorch.svg)
+![MONAI](assets/tools/monai.svg)
+![XGBoost](assets/tools/xgboost.svg)
+![SHAP](assets/tools/shap.svg)
+![MLflow](assets/tools/mlflow.svg)
+
+**Datos y backend**
+
+![Kafka](assets/tools/kafka.svg)
+![Spark](assets/tools/spark.svg)
+![FastAPI](assets/tools/fastapi.svg)
+![PostgreSQL](assets/tools/postgresql.svg)
+![Docker](assets/tools/docker.svg)
+![AWS](assets/tools/aws.svg)
+
+**Apps**
+
+![React](assets/tools/react.svg)
+![Flutter](assets/tools/flutter.svg)
+
 ## Otros trabajos
 
 - **Imagen médica y biología:** [segmentación de tumores de pulmón con MONAI](https://github.com/franjavi-upct-es/Proyecto_MONAI) y [localización de proteínas con ESM-2](https://github.com/franjavi-upct-es/Protein-Location-Predictor)
