@@ -1,0 +1,42 @@
+# Draws the contribution snake shown in the README and stores it in the
+# "output" branch, which this workflow owns and replaces on every run.
+name: Contribution snake
+
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: snake
+  cancel-in-progress: true
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Draw the snake
+        uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3.5.0
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/snake-light.svg?color_snake=#B0246B&color_dots=#E9EDF1,#B9D3E3,#7FB0CC,#3F82A9,#1D5377
+            dist/snake-dark.svg?color_snake=#FF7DB4&color_dots=#1B222B,#1D4560,#2A6B92,#5BA0C8,#A9CDE6
+
+      - name: Publish it to the output branch
+        working-directory: dist
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init --quiet --initial-branch=output
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add snake-light.svg snake-dark.svg
+          git commit --quiet --message "Update contribution snake"
+          git push --quiet --force "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" output

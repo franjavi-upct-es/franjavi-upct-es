@@ -77,6 +77,13 @@ Airbnb price prediction across cities, from data cleaning to a web dashboard and
 - **Cloud:** [AquaSense](https://github.com/franjavi-upct-es/Proyecto-ICAP-AquaSense), a team project that processes Mar Menor temperature data on AWS
 - **Study notes:** [my degree notes in LaTeX](https://github.com/franjavi-upct-es/cid-upct)
 
+## My last year on GitHub
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/franjavi-upct-es/franjavi-upct-es/output/snake-dark.svg">
+  <img src="https://raw.githubusercontent.com/franjavi-upct-es/franjavi-upct-es/output/snake-light.svg" width="100%" alt="A snake eating my GitHub contributions of the last year">
+</picture>
+
 ## Contact
 
 [LinkedIn](https://www.linkedin.com/in/francisco-javier-mercader-mart%C3%ADnez-b22768208)
