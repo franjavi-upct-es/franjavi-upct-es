@@ -34,7 +34,9 @@ jobs:
         env:
           TOKEN: ${{ github.token }}
         run: |
-          git init --quiet --initial-branch=output
+          # The new repository must use the same hash as this one, or the push fails.
+          if [ "${#GITHUB_SHA}" -eq 64 ]; then format=sha256; else format=sha1; fi
+          git init --quiet --initial-branch=output --object-format="$format"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add snake-light.svg snake-dark.svg
